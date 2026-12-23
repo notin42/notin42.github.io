@@ -24,10 +24,25 @@
       if (!el) return;
       const code = el.dataset.goatcounterCode;
       const path = el.dataset.goatcounterPath;
-      fetch('https://' + code + '.goatcounter.com/counter/' + encodeURIComponent(path) + '.json')
-        .then(response => response.ok ? response.json() : Promise.reject(response.status))
-        .then(data => { el.querySelector('span').textContent = Number(data.count || 0).toLocaleString(); })
-        .catch(() => { el.querySelector('span').textContent = '暂不可用'; });
+      const countEl = el.querySelector('span');
+      const url = 'https://' + code + '.goatcounter.com/counter/' + encodeURIComponent(path) + '.json';
+
+      fetch(url)
+        .then(response => {
+          if (response.status === 404) return { count: 0 };
+          if (!response.ok) throw new Error('GoatCounter returned ' + response.status);
+          return response.json();
+        })
+        .then(data => {
+          const rawCount = data.count ?? 0;
+          const numericCount = Number(String(rawCount).replace(/,/g, ''));
+          countEl.textContent = Number.isFinite(numericCount)
+            ? numericCount.toLocaleString()
+            : String(rawCount);
+        })
+        .catch(() => {
+          countEl.textContent = '暂不可用';
+        });
     })();
   </script>
   {{- end }}
