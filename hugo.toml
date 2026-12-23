@@ -21,9 +21,8 @@ capitalizeListTitles = false
   mainSections = ["blog"]
   images = ["images/og-card.png"]
 
-  # 在 GoatCounter 注册站点后，把站点代码填在这里。
-  # 例如站点地址为 https://example.goatcounter.com 时，代码就是 example。
-  goatCounterCode = ""
+  # GoatCounter 站点代码
+  goatCounterCode = "notin42"
 
 [menus]
   [[menus.main]]
