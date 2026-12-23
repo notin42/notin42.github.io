@@ -10,7 +10,6 @@ capitalizeListTitles = false
   pagerSize = 6
 
 [params]
-
   description = "施工中，用于堆放长文（大概吧），不稳定更新"
   accentHue = "primary"
   borderRadius = "0"
@@ -22,9 +21,11 @@ capitalizeListTitles = false
   mainSections = ["blog"]
   images = ["images/og-card.png"]
 
+  # 在 GoatCounter 注册站点后，把站点代码填在这里。
+  # 例如站点地址为 https://example.goatcounter.com 时，代码就是 example。
+  goatCounterCode = ""
 
 [menus]
-
   [[menus.main]]
     name = "blog"
     pageRef = "/blog"
@@ -39,4 +40,3 @@ capitalizeListTitles = false
     name = "Tags"
     pageRef = "/tags"
     weight = 30
-
