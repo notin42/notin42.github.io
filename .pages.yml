@@ -1,0 +1,41 @@
+media:
+  input: static/uploads
+  output: /uploads
+
+content:
+  - name: posts
+    label: 博客文章
+    type: collection
+    path: content/blog
+    filename: '{year}-{month}-{day}-{primary}.md'
+    view:
+      fields: [title, date, draft, tags]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: 标题
+        type: string
+        required: true
+      - name: date
+        label: 日期
+        type: date
+      - name: draft
+        label: 草稿
+        type: boolean
+        default: true
+      - name: tags
+        label: 标签
+        type: string
+        list: true
+      - name: body
+        label: 正文
+        type: rich-text
+        options:
+          preserve:
+            - hugo-shortcodes
+
+settings:
+  content:
+    merge: true
