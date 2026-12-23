@@ -10,7 +10,6 @@ capitalizeListTitles = false
   pagerSize = 6
 
 [params]
-
   description = "施工中，用于堆放长文（大概吧），不稳定更新"
   accentHue = "primary"
   borderRadius = "0"
@@ -22,9 +21,10 @@ capitalizeListTitles = false
   mainSections = ["blog"]
   images = ["images/og-card.png"]
 
+  # GoatCounter 站点代码
+  goatCounterCode = "notin42"
 
 [menus]
-
   [[menus.main]]
     name = "blog"
     pageRef = "/blog"
@@ -39,4 +39,3 @@ capitalizeListTitles = false
     name = "Tags"
     pageRef = "/tags"
     weight = 30
-
