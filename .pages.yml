@@ -29,6 +29,10 @@ content:
         label: 标签
         type: string
         list: true
+      - name: summary
+        label: 文章摘要（Summary）
+        type: text
+        description: 显示在文章列表中的简介
       - name: body
         label: 正文
         type: rich-text
