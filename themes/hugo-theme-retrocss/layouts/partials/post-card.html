@@ -11,7 +11,7 @@
     {{- end }}
     <h3 class="post-title"><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h3>
     {{- partial "post-meta.html" . }}
-    <p class="post-excerpt">{{ .Description | default (.Summary | plainify | truncate 180) }}</p>
+    <p class="post-excerpt" style="white-space: pre-line;">{{ .Description | default (.Summary | plainify | truncate 180) }}</p>
     <a class="retro-btn retro-btn-sm" href="{{ .RelPermalink }}">
       {{ i18n "readMore" | default "Read more" }}<span class="retro-sr-only">: {{ .LinkTitle }}</span>
     </a>
