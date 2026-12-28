@@ -31,11 +31,6 @@ capitalizeListTitles = false
     weight = 10
 
   [[menus.main]]
-    name = "Docs"
-    pageRef = "/docs"
-    weight = 20
-
-  [[menus.main]]
     name = "Tags"
     pageRef = "/tags"
     weight = 30
