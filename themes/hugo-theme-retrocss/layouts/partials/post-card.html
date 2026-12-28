@@ -12,7 +12,7 @@
     {{- end }}
     <h3 class="post-title"><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h3>
     {{- partial "post-meta.html" . }}
-    <div class="post-excerpt" style="white-space: pre-line;">{{ $summary | truncate 180 | markdownify }}</div>
+    <div class="post-excerpt" style="white-space: pre-wrap;">{{ $summary | truncate 180 | htmlEscape | safeHTML }}</div>
     <a class="retro-btn retro-btn-sm" href="{{ .RelPermalink }}">
       {{ i18n "readMore" | default "Read more" }}<span class="retro-sr-only">: {{ .LinkTitle }}</span>
     </a>
