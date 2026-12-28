@@ -15,4 +15,8 @@
   <span aria-hidden="true">&middot;</span>
   <span>{{ .ReadingTime }} {{ i18n "minRead" | default "min read" }}</span>
   {{- end }}
+  {{- if site.Params.showWordCount | default true }}
+  <span aria-hidden="true">&middot;</span>
+  <span>{{ partial "word-count.html" . }}</span>
+  {{- end }}
 </div>

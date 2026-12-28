@@ -1,0 +1,5 @@
+{{- $plain := .Plain -}}
+{{- $cjk := findRE "[\\p{Han}\\p{Hiragana}\\p{Katakana}\\p{Hangul}]" $plain -}}
+{{- $latin := findRE "[A-Za-z0-9]+([’\x27-][A-Za-z0-9]+)*" $plain -}}
+{{- $count := add (len $cjk) (len $latin) -}}
+{{- printf "%d 字" $count -}}
