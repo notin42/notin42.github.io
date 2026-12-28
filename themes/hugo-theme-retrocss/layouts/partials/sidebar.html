@@ -9,11 +9,13 @@
 {{- else if and .IsPage (ne .Layout "search") -}}
   <div class="retro-sidebar-header">{{ i18n "onThisPage" | default "On this page" }}</div>
   {{- partial "sidebar/toc.html" . -}}
+  {{- partial "sidebar/categories.html" . -}}
   {{- partial "sidebar/terms.html" . -}}
   <a class="retro-btn retro-w-full" href="{{ (site.GetPage (printf "/%s" .Section)).RelPermalink | default site.Home.RelPermalink }}">&laquo; {{ i18n "allPosts" | default "All posts" }}</a>
 {{- else -}}
   <div class="retro-sidebar-header">{{ site.Title }}</div>
   {{- partial "sidebar/sections.html" . -}}
   {{- partial "sidebar/archive.html" . -}}
+  {{- partial "sidebar/categories.html" . -}}
   {{- partial "sidebar/tag-cloud.html" . -}}
 {{- end -}}
