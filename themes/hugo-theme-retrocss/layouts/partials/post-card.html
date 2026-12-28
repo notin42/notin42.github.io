@@ -1,4 +1,5 @@
 {{- $cover := partial "func/cover.html" . -}}
+{{- $summary := .Params.summary | default .Description | default .Summary -}}
 <article class="retro-card retro-shadow-sm">
   {{- with $cover }}
   <img class="post-cover" src="{{ . }}" alt="" loading="lazy" decoding="async">
@@ -11,7 +12,7 @@
     {{- end }}
     <h3 class="post-title"><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h3>
     {{- partial "post-meta.html" . }}
-    <p class="post-excerpt" style="white-space: pre-line;">{{ .Description | default (.Summary | plainify | truncate 180) }}</p>
+    <div class="post-excerpt" style="white-space: pre-line;">{{ $summary | truncate 180 | markdownify }}</div>
     <a class="retro-btn retro-btn-sm" href="{{ .RelPermalink }}">
       {{ i18n "readMore" | default "Read more" }}<span class="retro-sr-only">: {{ .LinkTitle }}</span>
     </a>
