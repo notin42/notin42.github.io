@@ -9,7 +9,7 @@ content:
     path: content/blog
     filename: '{year}-{month}-{day}-{primary}.md'
     view:
-      fields: [title, date, draft, tags]
+      fields: [title, date, draft, categories, tags]
       default:
         sort: date
         order: desc
@@ -25,10 +25,16 @@ content:
         label: 草稿
         type: boolean
         default: true
-      - name: tags
-        label: 标签
+      - name: categories
+        label: 分类（文章归属）
         type: string
         list: true
+        description: 用来归类文章主题，例如游戏、读书、日常；与标签分开使用
+      - name: tags
+        label: 标签（文中提及）
+        type: string
+        list: true
+        description: 用来标记文章提及的人物、作品、游戏、话题等
       - name: summary
         label: 文章摘要（Summary）
         type: text
